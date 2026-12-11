@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pampo · Get flown out. Or fly someone out.</title>
+<meta name="description" content="Pampo is a dating app for travel. Meet someone who lives where you want to go, or host someone in your city. Join the waitlist.">
+<meta name="theme-color" content="#03CCD1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pampo">
+<meta property="og:url" content="https://pampo.app/">
+<meta property="og:title" content="Pampo · Get flown out. Or fly someone out.">
+<meta property="og:description" content="The dating app for travel. Join the waitlist and get a text the day it launches.">
+<meta property="og:image" content="https://pampo.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/figtree-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Figtree;font-weight:500;font-display:swap;src:url(fonts/figtree-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(fonts/figtree-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:800;font-display:swap;src:url(fonts/figtree-latin-800-normal.woff2) format("woff2")}
+:root{--t:#03CCD1;--td:#00A9AB;--tl:#E6FAFA;--ink:#06302F;--mut:#5B6B6A;--line:#E3ECEC;--bg:#fff;--soft:#F5F8F8}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-weight:500;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.4}
+a{color:inherit}
+.wrap{max-width:460px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;gap:10px;padding:14px 0 6px}
+header img{width:34px;height:34px;border-radius:9px}
+header b{font-weight:800;font-size:21px;letter-spacing:-.3px}
+header .ig{margin-left:auto;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none}
+h1{font-weight:800;font-size:37px;line-height:1.04;letter-spacing:-1.2px;margin:12px 0 10px;transition:opacity .18s}
+h1 em{font-style:normal;color:var(--t)}
+.sub{font-size:16.5px;color:var(--mut);max-width:390px;transition:opacity .18s}
+.fade{opacity:0}
+/* place cards */
+.places h2{margin-bottom:12px}
+.rail{margin:0 -20px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:10px;width:max-content;padding:0 20px;animation:slide 38s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}}
+.card{position:relative;width:150px;height:188px;border-radius:16px;overflow:hidden;flex:none;background:var(--soft)}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .pill{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.94);color:var(--ink);font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:99px}
+.card .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 9px 8px;background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff;font-size:12.5px;font-weight:700;line-height:1.15}
+.card .cap span{display:block;font-weight:500;font-size:11px;opacity:.9}
+/* form */
+.offer{display:flex;gap:10px;align-items:center;margin:16px 0 0;padding:11px 14px;border-radius:14px;background:var(--tl);font-size:14px;line-height:1.3}
+.offer svg{width:22px;height:22px;flex:none}
+.offer b{font-weight:800}
+.box{margin:12px 0 0;padding:18px;border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(6,48,47,.07);background:#fff}
+.lbl{font-size:13px;font-weight:700;color:var(--mut);margin:0 0 8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.seg.three{grid-template-columns:1fr 1fr 1fr}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 6px;font:inherit;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;transition:all .15s}
+.seg.three .chip{font-size:13.5px;padding:11px 4px}
+.chip[aria-pressed=true]{border-color:var(--t);background:var(--tl);color:var(--ink);box-shadow:inset 0 0 0 1px var(--t)}
+#wantsRow{display:none}
+#wantsRow.show{display:block;animation:pop .2s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}}
+input{width:100%;font:inherit;font-size:16px;font-weight:600;color:var(--ink);padding:15px 16px;border:1.5px solid var(--line);border-radius:14px;outline:none;background:#fff;transition:border-color .15s}
+input:focus{border-color:var(--t)}
+input::placeholder{color:#9AA9A8;font-weight:500}
+.btn{display:block;width:100%;margin-top:10px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:inherit;font-weight:800;font-size:17px;padding:16px;cursor:pointer;transition:transform .08s,opacity .15s}
+.btn:active{transform:scale(.985)}
+.btn.t{background:var(--t);color:var(--ink)}
+.btn[disabled]{opacity:.55}
+.fine{font-size:12px;color:var(--mut);text-align:center;margin-top:6px}
+.tel{display:flex;gap:8px;margin-top:8px}
+.tel input:first-child{width:78px;flex:none;text-align:center;padding-left:8px;padding-right:8px}
+.tel input:last-child{flex:1;min-width:0}
+.notify{margin-top:12px;font-size:13.5px;font-weight:700;color:var(--ink);text-align:center}
+.notify svg{width:16px;height:16px;vertical-align:-3px;margin-right:5px}
+.set{display:flex;gap:12px;align-items:flex-start}
+.set .ck{flex:none;width:30px;height:30px;border-radius:50%;background:var(--t);display:grid;place-items:center}
+.set .ck svg{width:17px;height:17px}
+.set p{margin:2px 0 0}
+#phoneSec{display:none}
+#phoneSec.show{display:block}
+.err{color:#C0392B;font-size:13.5px;font-weight:600;margin-top:8px;display:none}
+.err.show{display:block}
+.count{display:none;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-size:13.5px;font-weight:600;color:var(--mut)}
+.count.show{display:flex}
+.dot{width:8px;height:8px;border-radius:50%;background:#2ECC71;box-shadow:0 0 0 4px rgba(46,204,113,.18)}
+/* success */
+#done{display:none}
+#done.show{display:block;animation:pop .25s ease-out}
+.big{text-align:center;padding:6px 0 4px}
+.big .k{font-size:14px;font-weight:700;color:var(--mut)}
+.big .n{font-size:64px;font-weight:800;letter-spacing:-2px;line-height:1;margin:4px 0}
+.big .n small{font-size:28px;color:var(--t);vertical-align:top;position:relative;top:8px;margin-right:2px}
+.big .s{font-size:15px;color:var(--mut)}
+.sec{margin-top:16px;padding:16px;border-radius:18px;background:var(--soft)}
+.sec h3{font-size:17px;font-weight:800;margin-bottom:4px}
+.sec p{font-size:14px;color:var(--mut);margin-bottom:12px}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0}
+.linkbox{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px dashed var(--t);border-radius:14px;padding:12px 12px 12px 14px;font-weight:700;font-size:14.5px;overflow:hidden}
+.linkbox span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini{border:0;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:13px;padding:8px 12px;border-radius:10px;cursor:pointer}
+.reward{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:13.5px;font-weight:600}
+.bar{flex:1;height:8px;border-radius:9px;background:#DCE7E7;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--t);border-radius:9px;transition:width .4s}
+.ok{color:#1E9E57;font-weight:700;font-size:14px;margin-top:8px;display:none}
+.ok.show{display:block}
+/* sections */
+section{padding:34px 0 0}
+section h2{font-size:26px;font-weight:800;letter-spacing:-.6px;margin-bottom:14px}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:18px;background:var(--soft)}
+.step .num{flex:none;width:34px;height:34px;border-radius:11px;background:var(--t);color:var(--ink);font-weight:800;display:grid;place-items:center}
+.step b{display:block;font-size:16px;font-weight:800}
+.step span{font-size:14px;color:var(--mut)}
+.safe{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.safe div{padding:14px;border:1px solid var(--line);border-radius:18px}
+.safe svg{width:26px;height:26px;margin-bottom:8px}
+.safe b{display:block;font-size:14.5px;font-weight:800;line-height:1.2;margin-bottom:3px}
+.safe span{font-size:13px;color:var(--mut)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{list-style:none;font-weight:700;font-size:16px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--t);font-weight:800;font-size:20px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--mut);font-size:14.5px;margin-top:8px}
+footer{padding:36px 0 110px;text-align:center;font-size:13px;color:var(--mut)}
+footer a{font-weight:700;color:var(--ink)}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#fff 30%);transform:translateY(120%);transition:transform .25s;z-index:5}
+.sticky.show{transform:none}
+.sticky .btn{max-width:420px;margin:0 auto;box-shadow:0 8px 24px rgba(6,48,47,.25)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:99px;opacity:0;transition:all .2s;pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="img/logo.webp" alt="Pampo" width="34" height="34">
+    <b>Pampo</b>
+    <a class="ig" href="https://instagram.com/pampoapp" target="_blank" rel="noopener">@pampoapp</a>
+  </header>
+
+  <h1 id="h1">Get flown out.<br><em>Or fly someone out.</em></h1>
+  <p class="sub" id="sub">Pampo is a dating app for travel. Meet someone who lives where you want to go, or host someone in your city.</p>
+
+  <div class="offer"><svg viewBox="0 0 24 24" fill="none" stroke="#06302F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-1.5-3-5-3.5-5-1s3 1 5 1zm0 0c1.5-3 5-3.5 5-1s-3 1-5 1z"/></svg><span><b>Join before launch, get 1 month free.</b> PampoOne, a $30 value.</span></div>
+
+  <div class="box" id="form-box">
+    <form id="join" novalidate>
+      <div class="lbl">I'm a</div>
+      <div class="seg" id="genderSeg">
+        <button type="button" class="chip" data-v="girl" aria-pressed="false">Girl</button>
+        <button type="button" class="chip" data-v="guy" aria-pressed="false">Guy</button>
+      </div>
+      <div id="wantsRow">
+        <div class="lbl">I want to</div>
+        <div class="seg three" id="wantsSeg">
+          <button type="button" class="chip" data-v="get_flown_out" aria-pressed="false">Get flown out</button>
+          <button type="button" class="chip" data-v="host" aria-pressed="false">Host</button>
+          <button type="button" class="chip" data-v="both" aria-pressed="false">Both</button>
+        </div>
+      </div>
+      <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Your email" aria-label="Your email">
+      <div class="tel">
+        <input id="cc" type="tel" inputmode="tel" autocomplete="tel-country-code" value="+" aria-label="Country code">
+        <input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Phone number" aria-label="Phone number">
+      </div>
+      <button class="btn" id="joinBtn" type="submit">Join the waitlist</button>
+      <div class="err" id="err"></div>
+      <div class="notify"><svg viewBox="0 0 24 24" fill="none" stroke="#03CCD1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>When Pampo is live, we'll text and email you.</div>
+      <div class="fine">Free. 18+ only. We only contact you about the launch.</div>
+      <div class="count" id="count"><span class="dot"></span><span id="countTxt"></span></div>
+    </form>
+
+    <div id="done">
+      <div class="big">
+        <div class="k" id="doneK">You're on the list</div>
+        <div class="n"><small>#</small><span id="pos">1</span></div>
+        <div class="s">in line for Pampo</div>
+      </div>
+
+      <div class="sec set" id="setSec">
+        <div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#06302F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <div>
+          <h3>Your free month is locked in</h3>
+          <p>When Pampo is live, you'll get a text and an email. Sign up in the app with this same email to get 1 month of PampoOne free.</p>
+        </div>
+      </div>
+
+      <div class="sec" id="phoneSec">
+        <h3>Add your number to get your free month</h3>
+        <p>1 month of PampoOne free when Pampo launches (a $30 value). We'll text you the second it's live.</p>
+        <div class="tel" style="margin-top:0">
+          <input id="cc2" type="tel" inputmode="tel" autocomplete="tel-country-code" value="+" aria-label="Country code">
+          <input id="phone2" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Phone number" aria-label="Phone number" style="flex:1;min-width:0">
+        </div>
+        <button class="btn t" id="phoneBtn" type="button">Get my free month</button>
+        <div class="err" id="err2"></div>
+      </div>
+
+      <div class="sec">
+        <h3>Give your friends a free month too</h3>
+        <p>Share your link. Every friend who joins moves you up 10 spots, and they get 1 month free as well.</p>
+        <div class="linkbox"><span id="myLink">pampo.app</span><button class="mini" id="copyBtn" type="button">Copy</button></div>
+        <button class="btn" id="shareBtn" type="button" style="margin-top:10px">Share with friends</button>
+        <div class="reward" id="rewardRow"><div class="bar"><i id="barFill"></i></div><span id="rewardTxt"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="places">
+    <h2>Places on Pampo</h2>
+    <div class="rail" aria-hidden="true"><div class="track" id="track"></div></div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div><b>Pick where you want to go</b><span>Choose a city and your dates, like booking a trip.</span></div></div>
+      <div class="step"><div class="num">2</div><div><b>Match with someone there</b><span>See the person and their place. Like the one you vibe with.</span></div></div>
+      <div class="step"><div class="num">3</div><div><b>Chat, then plan the trip</b><span>They host you, fly you out, or show you around. Or you host them.</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Made to feel safe</h2>
+    <div class="safe">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#03CCD1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>18+ only</b><span>Accounts under 18 are closed. No exceptions.</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#03CCD1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Exact address never shown</b><span>Only the area. You share more when you're ready.</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#03CCD1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><b>Chat before anything</b><span>Nothing happens unless you say yes.</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#03CCD1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><b>Block and report</b><span>Anyone, anytime, in one tap.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details><summary>When does Pampo launch?</summary><p>Very soon, on iPhone and Android. Join the waitlist and you'll get a text the day it's live.</p></details>
+    <details><summary>How do I get the free month?</summary><p>Join the waitlist with your email and phone number before launch. When Pampo is live, sign up in the app with the same email and you get 1 month of PampoOne free: more filters, change your city anytime, and go back to profiles you skipped. That's a $30 value.</p></details>
+    <details><summary>Is it free?</summary><p>Yes. Pampo is free to download and use. There are optional upgrades if you want extra features.</p></details>
+    <details><summary>Who can join?</summary><p>Anyone 18 or older, anywhere in the world. Girls, guys, solo or with friends.</p></details>
+    <details><summary>Is it only for dating?</summary><p>No. Date, make friends, or find someone to show you around. You choose.</p></details>
+  </section>
+
+  <footer>Follow <a href="https://instagram.com/pampoapp" target="_blank" rel="noopener">@pampoapp</a> for updates<br><br>© 2026 Pampo LLC</footer>
+</div>
+
+<div class="sticky" id="sticky"><button class="btn t" type="button" id="stickyBtn">Join the waitlist</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var SB = "https://njrryhrucoxrxoxanrrx.supabase.co";
+  var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5qcnJ5aHJ1Y294cnhveGFucnJ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3NTgzNTYsImV4cCI6MjExMDMzNDM1Nn0.5_8n0UkCwBefKNsstFl3bxBm8QVuYET2Ct76O-X4abw";
+  var SITE = "https://pampo.app/";
+  var REWARD_AT = 3;
+  var REWARD = "";
+  var SHOW_COUNT_FROM = 100;
+
+  var COPY = {
+    any:  {h:'Get flown out.<br><em>Or fly someone out.</em>', s:'Pampo is a dating app for travel. Meet someone who lives where you want to go, or host someone in your city.'},
+    girl: {h:'Get flown out<br><em>to your dream city.</em>', s:'Match with someone who lives there and chat first. You only go if you want to.'},
+    guy:  {h:'Stop swiping.<br><em>Start flying.</em>', s:'Host someone in your city, or meet someone where you\'re traveling next.'}
+  };
+  var PLACES = [
+    ['bali.webp','Bali','Villa with plunge pool'],
+    ['la.webp','Los Angeles','Pool and hot tub'],
+    ['miami.webp','Miami','Patio by the pool'],
+    ['pool.webp','Miami','Modern house, pool']
+  ];
+
+  function $(id){return document.getElementById(id)}
+  function store(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null}}
+  var qs = new URLSearchParams(location.search);
+  var src = (qs.get('src') || qs.get('utm_source') || '').slice(0,60) || (/Instagram/i.test(navigator.userAgent)?'instagram':(/TikTok|musical_ly|BytedanceWebview/i.test(navigator.userAgent)?'tiktok':'direct'));
+  var ref = qs.get('r') || store('pampo_ref') || null;
+  if (qs.get('r')) store('pampo_ref', qs.get('r'));
+  var gender = null, wants = null, code = null;
+
+  // place cards (duplicated for a seamless loop)
+  var html = '';
+  for (var k=0;k<2;k++) PLACES.forEach(function(p){
+    html += '<div class="card"><img src="img/'+p[0]+'" alt="" loading="'+(k?'lazy':'eager')+'" width="150" height="188"><div class="pill">Hosting</div><div class="cap">'+p[1]+'<span>'+p[2]+'</span></div></div>';
+  });
+  $('track').innerHTML = html;
+
+  function setCopy(which){
+    var c = COPY[which] || COPY.any;
+    if ($('h1').innerHTML === c.h) return;
+    $('h1').classList.add('fade'); $('sub').classList.add('fade');
+    setTimeout(function(){ $('h1').innerHTML = c.h; $('sub').textContent = c.s; $('h1').classList.remove('fade'); $('sub').classList.remove('fade'); }, 160);
+  }
+  function press(seg, v){
+    [].forEach.call(seg.querySelectorAll('.chip'), function(b){ b.setAttribute('aria-pressed', b.dataset.v===v ? 'true':'false'); });
+  }
+  function pickGender(v){
+    gender = v; press($('genderSeg'), v);
+    $('wantsRow').classList.add('show');
+    if (!wants) { wants = v==='girl' ? 'get_flown_out' : 'host'; press($('wantsSeg'), wants); }
+    setCopy(v); hideErr();
+  }
+  $('genderSeg').addEventListener('click', function(e){ var b=e.target.closest('.chip'); if(b) pickGender(b.dataset.v); });
+  $('wantsSeg').addEventListener('click', function(e){ var b=e.target.closest('.chip'); if(b){ wants=b.dataset.v; press($('wantsSeg'), wants);} });
+
+  var aud = (qs.get('for')||'').toLowerCase();
+  if (/^girl/.test(aud)) pickGender('girl'); else if (/^guy|^men|^boy/.test(aud)) pickGender('guy');
+
+  function rpc(fn, args){
+    return fetch(SB+'/rest/v1/rpc/'+fn, {method:'POST', headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'}, body:JSON.stringify(args)})
+      .then(function(r){ if(r.status===204) return null; return r.json().then(function(j){ if(!r.ok) throw j; return j; }); });
+  }
+  function showErr(t, id){ var e=$(id||'err'); e.textContent=t; e.classList.add('show'); }
+  function hideErr(){ $('err').classList.remove('show'); }
+  function toast(t){ var e=$('toast'); e.textContent=t; e.classList.add('show'); setTimeout(function(){e.classList.remove('show')},1800); }
+
+  $('cc').value = guessCode();
+
+  // live count (only shown once it's big enough to impress)
+  rpc('waitlist_count', {}).then(function(n){
+    if (typeof n === 'number' && n >= SHOW_COUNT_FROM) { $('countTxt').textContent = n.toLocaleString()+' people are already waiting'; $('count').classList.add('show'); }
+  }).catch(function(){});
+
+  // the full number from the two boxes: "+1" and "305 555 0100" -> "+13055550100"
+  function fullPhone(ccId, numId){
+    var cc = $(ccId).value.replace(/[^\d]/g,''), num = $(numId).value.replace(/[^\d]/g,'');
+    if ($(numId).value.trim().charAt(0) === '+') return '+' + num; // they typed the whole number
+    num = num.replace(/^0+/,'');
+    return cc && num ? '+' + cc + num : '';
+  }
+  function phoneOk(p){ var d = p.replace(/\D/g,''); return d.length >= 8 && d.length <= 15; }
+  function savePhone(p, tries){
+    return rpc('waitlist_update', {p_code: code, p_phone: p, p_city: null})
+      .then(function(){ store('pampo_phone', '1'); })
+      .catch(function(err){ if (tries > 1) return savePhone(p, tries - 1); throw err; });
+  }
+
+  $('join').addEventListener('submit', function(e){
+    e.preventDefault(); hideErr();
+    var email = $('email').value.trim();
+    var phone = fullPhone('cc', 'phone');
+    if (!gender) return showErr('Tap Girl or Guy first.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $('email').focus(); return showErr('That email doesn\'t look right.'); }
+    if (!phoneOk(phone)) { $('phone').focus(); return showErr('Add your phone number with the country code.'); }
+    var btn = $('joinBtn'); btn.disabled = true; btn.textContent = 'Joining...';
+    rpc('waitlist_join', {p_email: email, p_gender: gender, p_wants: wants, p_source: src, p_ref: ref})
+      .then(function(r){
+        store('pampo_code', r.code); code = r.code;
+        return savePhone(phone, 2).then(function(){ showDone(r, r.already, true); }, function(){ showDone(r, r.already, false); });
+      })
+      .catch(function(err){ showErr(err && /invalid_email/.test(err.message||'') ? 'That email doesn\'t look right.' : 'Something went wrong. Try again.'); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Join the waitlist'; });
+  });
+
+  function guessCode(){
+    var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e){}
+    var m = {'Europe/Brussels':'+32','Europe/Paris':'+33','Europe/Madrid':'+34','Europe/Rome':'+39','Europe/Berlin':'+49','Europe/Amsterdam':'+31','Europe/London':'+44','Europe/Lisbon':'+351','Europe/Zurich':'+41','America/Argentina/Buenos_Aires':'+54','America/Buenos_Aires':'+54','America/Sao_Paulo':'+55','America/Mexico_City':'+52','America/Bogota':'+57','America/Lima':'+51','America/Santiago':'+56','Asia/Makassar':'+62','Asia/Jakarta':'+62','Asia/Dubai':'+971','Australia/Sydney':'+61'};
+    if (m[tz]) return m[tz];
+    if (/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit|Toronto|Vancouver|Indiana|Kentucky|Anchorage)/.test(tz) || tz==='Pacific/Honolulu') return '+1';
+    return '+';
+  }
+  function showDone(r, already, hasPhone){
+    code = r.code;
+    $('setSec').style.display = hasPhone ? '' : 'none';
+    $('phoneSec').classList.toggle('show', !hasPhone);
+    if (!hasPhone && $('cc2').value === '+') $('cc2').value = $('cc').value;
+    $('join').style.display = 'none';
+    $('done').classList.add('show');
+    $('doneK').textContent = already ? 'You\'re already on the list' : 'You\'re on the list';
+    $('pos').textContent = (r.position||1).toLocaleString();
+    var link = SITE + '?r=' + code;
+    $('myLink').textContent = link.replace(/^https?:\/\//,'');
+    var n = r.referrals || 0;
+    if (REWARD) { $('rewardTxt').textContent = n >= REWARD_AT ? 'Reward unlocked: 1 month of PampoOne free' : REWARD + ' ('+n+'/'+REWARD_AT+')'; $('barFill').style.width = Math.min(100, n/REWARD_AT*100)+'%'; }
+    else $('rewardRow').style.display = 'none';
+    $('sticky').classList.remove('show');
+    $('form-box').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  $('phoneBtn').addEventListener('click', function(){
+    $('err2').classList.remove('show');
+    var p = fullPhone('cc2', 'phone2');
+    if (!phoneOk(p)) return showErr('Add your phone number with the country code.', 'err2');
+    var b = $('phoneBtn'); b.disabled = true;
+    savePhone(p, 1)
+      .then(function(){ $('phoneSec').classList.remove('show'); $('setSec').style.display = ''; })
+      .catch(function(){ showErr('Couldn\'t save that number. Check it and try again.', 'err2'); b.disabled = false; });
+  });
+
+  function myLink(){ return SITE + '?r=' + code; }
+  var shareText = 'Pampo is a dating app where you get flown out or host someone in your city. Join the waitlist with my link and get 1 month free:';
+  $('copyBtn').addEventListener('click', function(){
+    var l = myLink();
+    (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(function(){ toast('Link copied'); })
+      .catch(function(){ var t=document.createElement('textarea'); t.value=l; document.body.appendChild(t); t.select(); try{document.execCommand('copy'); toast('Link copied');}catch(e){} t.remove(); });
+  });
+  $('shareBtn').addEventListener('click', function(){
+    var l = myLink();
+    if (navigator.share) navigator.share({title:'Pampo', text: shareText, url: l}).catch(function(){});
+    else $('copyBtn').click();
+  });
+
+  // returning visitor: show their spot instead of the form
+  var saved = store('pampo_code');
+  if (saved) rpc('waitlist_status', {p_code: saved}).then(function(r){ if (r && r.code) showDone(r, true, store('pampo_phone') === '1'); }).catch(function(){});
+
+  // sticky button when the form is off screen
+  var formSeen = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){
+    formSeen = es[0].isIntersecting;
+    $('sticky').classList.toggle('show', !formSeen && !code);
+  }).observe($('form-box'));
+  $('stickyBtn').addEventListener('click', function(){ $('form-box').scrollIntoView({behavior:'smooth', block:'center'}); setTimeout(function(){ if(gender) $('email').focus(); }, 450); });
+})();
+</script>
+</body>
+</html>
